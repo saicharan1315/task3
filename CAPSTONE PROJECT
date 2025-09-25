@@ -1,0 +1,127 @@
+Capstone Project – Command-Line Calculator
+1. Objective
+Build a calculator in Java that:
+
+Takes two numbers and an operator (+, -, *, /) from the user.
+
+Uses a switch statement to perform the chosen operation.
+
+Handles errors (like divide-by-zero, invalid operator).
+
+Optionally repeats until the user chooses to exit.
+
+2. Features
+Input/Output → Scanner for input, System.out.println for output.
+
+Methods → Separate method per operation (add, subtract, multiply, divide).
+
+Switch → Select operation.
+
+Error Handling → try-catch for invalid input & divide-by-zero.
+
+Loop → Run multiple calculations until exit.
+
+3. Full Implementation
+java
+Copy code
+import java.util.Scanner;
+
+public class Calculator {
+
+    // Addition method
+    public static double add(double a, double b) {
+        return a + b;
+    }
+
+    // Subtraction method
+    public static double subtract(double a, double b) {
+        return a - b;
+    }
+
+    // Multiplication method
+    public static double multiply(double a, double b) {
+        return a * b;
+    }
+
+    // Division method (with error handling)
+    public static double divide(double a, double b) throws ArithmeticException {
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero!");
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean keepRunning = true;
+
+        while (keepRunning) {
+            try {
+                // Take input
+                System.out.print("Enter first number: ");
+                double num1 = sc.nextDouble();
+
+                System.out.print("Enter second number: ");
+                double num2 = sc.nextDouble();
+
+                System.out.print("Enter operator (+, -, *, /): ");
+                char op = sc.next().charAt(0);
+
+                double result;
+
+                // Switch for operation
+                switch (op) {
+                    case '+':
+                        result = add(num1, num2);
+                        System.out.println("Result = " + result);
+                        break;
+                    case '-':
+                        result = subtract(num1, num2);
+                        System.out.println("Result = " + result);
+                        break;
+                    case '*':
+                        result = multiply(num1, num2);
+                        System.out.println("Result = " + result);
+                        break;
+                    case '/':
+                        result = divide(num1, num2);
+                        System.out.println("Result = " + result);
+                        break;
+                    default:
+                        System.out.println("Invalid operator! Please use +, -, *, /");
+                }
+            } catch (ArithmeticException e) {
+                System.out.println("Error: " + e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter numbers only.");
+                sc.nextLine(); // clear scanner buffer
+            }
+
+            // Ask user if they want another calculation
+            System.out.print("Do you want to perform another calculation? (yes/no): ");
+            String choice = sc.next();
+            if (!choice.equalsIgnoreCase("yes")) {
+                keepRunning = false;
+            }
+        }
+
+        System.out.println("Calculator exited. Goodbye!");
+        sc.close();
+    }
+}
+4. Example Run
+pgsql
+Copy code
+Enter first number: 10
+Enter second number: 5
+Enter operator (+, -, *, /): /
+Result = 2.0
+Do you want to perform another calculation? (yes/no): yes
+
+Enter first number: 8
+Enter second number: 0
+Enter operator (+, -, *, /): /
+Error: Cannot divide by zero!
+Do you want to perform another calculation? (yes/no): no
+
+Calculator exited. Goodbye!
